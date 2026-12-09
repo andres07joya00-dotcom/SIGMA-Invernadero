@@ -3,7 +3,6 @@
 #include "DHT.h"
 #include <Adafruit_NeoPixel.h>
 
-// Pines
 #define rele 19
 #define releVentilador 22
 #define sensor 34
@@ -14,9 +13,8 @@
 #define ldrExteriorDigital 23
 
 #define DHTPIN 21
-#define DHTTYPE DHT11 
+#define DHTTYPE DHT11
 
-// LED STRIP
 #define PIN_LED 18
 #define NUM_LEDS 36
 
@@ -27,7 +25,6 @@ int contadorLuz = 0;
 DHT dht(DHTPIN, DHTTYPE);
 Adafruit_NeoPixel tira(NUM_LEDS, PIN_LED, NEO_GRB + NEO_KHZ800);
 
-// WiFi y MQTT
 const char* ssid = "NokiaG21";
 const char* password = "joyita24";
 const char* mqtt_server = "broker.hivemq.com";
@@ -38,7 +35,6 @@ PubSubClient client(espClient);
 unsigned long lastMsg = 0;
 const int intervalo = 2000;
 
-// WiFi
 void setup_wifi() {
   Serial.println("Conectando a WiFi...");
   WiFi.begin(ssid, password);
@@ -51,7 +47,6 @@ void setup_wifi() {
   Serial.println("\nWiFi conectado");
 }
 
-// MQTT callback
 void callback(char* topic, byte* payload, unsigned int length) {
 
   String message;
@@ -63,13 +58,12 @@ void callback(char* topic, byte* payload, unsigned int length) {
   Serial.print("Mensaje recibido: ");
   Serial.println(message);
 
-  // BOMBA
   if (String(topic) == "esp32/bomba") {
     if (message == "ON") {
       digitalWrite(rele, LOW);
       client.publish("esp32/bomba_estado", "ON", true);
       Serial.println("BOMBA ENCENDIDA");
-    } 
+    }
     else if (message == "OFF") {
       digitalWrite(rele, HIGH);
       client.publish("esp32/bomba_estado", "OFF", true);
@@ -77,20 +71,18 @@ void callback(char* topic, byte* payload, unsigned int length) {
     }
   }
 
-  // VENTILADOR
   if (String(topic) == "esp32/ventilador") {
     if (message == "ON") {
       digitalWrite(releVentilador, LOW);
       client.publish("esp32/ventilador_estado", "ON", true);
       Serial.println("VENTILADOR ENCENDIDO");
-    } 
+    }
     else if (message == "OFF") {
       digitalWrite(releVentilador, HIGH);
       client.publish("esp32/ventilador_estado", "OFF", true);
       Serial.println("VENTILADOR APAGADO");
     }
   }
-
 
   if (String(topic) == "esp32/color") {
 
@@ -113,7 +105,6 @@ void callback(char* topic, byte* payload, unsigned int length) {
     Serial.println(message);
   }
 }
-// Reconnect
 void reconnect() {
   while (!client.connected()) {
     Serial.print("Conectando a MQTT...");
@@ -142,9 +133,8 @@ void setup() {
   pinMode(ldrExteriorDigital, INPUT);
 
   dht.begin();
-  // LED
   tira.begin();
-  tira.show(); 
+  tira.show();
 
   setup_wifi();
   client.setServer(mqtt_server, 1883);
@@ -163,7 +153,6 @@ void loop() {
   if (now - lastMsg > intervalo) {
     lastMsg = now;
 
-    // 🌱 HUMEDAD SUELO
     int valor = 0;
     for (int i = 0; i < 10; i++) {
       valor += analogRead(sensor);
@@ -187,7 +176,6 @@ void loop() {
 
     client.publish("esp32/humedad_suelo", msg1, true);
 
-    // 🌡️ DHT
     float humedadAmb = dht.readHumidity();
     float temperatura = dht.readTemperature();
 
@@ -205,7 +193,6 @@ void loop() {
     client.publish("esp32/humedad_amb", msg2, true);
     client.publish("esp32/temperatura", msg3, true);
 
-    // ☀️ LUZ INTERIOR
     int sumaInterior = 0;
 
     for (int i = 0; i < 5; i++) {
@@ -217,7 +204,7 @@ void loop() {
       delay(5);
     }
 
-    // 3 sensores × 5 lecturas = 15
+    // Cinco muestras por cada uno de los tres canales.
     int promedioInterior = sumaInterior / 15;
 
     int luzInterior = map(promedioInterior, 0, 4095, 0, 100);
@@ -239,21 +226,18 @@ void loop() {
 
     client.publish("esp32/luz", msg4, true);
 
-    // ☀️ ESTADO LUZ EXTERIOR DIGITAL
     int estadoExterior = digitalRead(ldrExteriorDigital);
 
     char msgExterior[20];
 
-    // NOCHE
     if (estadoExterior == HIGH) {
 
       strcpy(msgExterior, "NOCHE");
     }
 
-    // DÍA O MEDIO DÍA
     else {
 
-      // usamos luz interior para clasificar
+      // La luz interior distingue entre DIA y MEDIO.
       if (luzInterior < 35) {
         strcpy(msgExterior, "MEDIO");
       }
@@ -263,7 +247,6 @@ void loop() {
     }
     client.publish("esp32/luz_exterior", msgExterior, true);
 
-    // DEBUG
     Serial.print("RAW suelo: ");
     Serial.print(valor);
     Serial.print(" | Suelo: ");

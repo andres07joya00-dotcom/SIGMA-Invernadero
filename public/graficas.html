@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>📊 Historial - Invernadero</title>
+  <title>Historial - Invernadero</title>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="/css/graficas.css">
 </head>
 <body>
 
-<h1>📊 Historial Completo</h1>
+<h1>Historial Completo</h1>
 
 <button class="volver-btn" onclick="volver()">
   ← Volver al Dashboard
@@ -18,33 +18,28 @@
 <input type="date" id="fecha">
 
 <div class="graficas-container">
-  <!-- GRÁFICA 1: SUELO -->
   <div class="grafica-item">
-    <h2>🌱 Humedad del Suelo</h2>
+    <h2>Humedad del Suelo</h2>
     <canvas id="graficaSuelo" class="grafica-canvas"></canvas>
   </div>
 
-  <!-- GRÁFICA 2: TEMPERATURA -->
   <div class="grafica-item">
-    <h2>🌡️ Temperatura</h2>
+    <h2>Temperatura</h2>
     <canvas id="graficaTemp" class="grafica-canvas"></canvas>
   </div>
 
-  <!-- GRÁFICA 3: AIRE -->
   <div class="grafica-item">
-    <h2>💧 Humedad Ambiente</h2>
+    <h2>Humedad Ambiente</h2>
     <canvas id="graficaAire" class="grafica-canvas"></canvas>
   </div>
 
-  <!-- GRÁFICA 4: LUZ -->
   <div class="grafica-item">
-    <h2>💡 Nivel de Luz</h2>
+    <h2>Nivel de Luz</h2>
     <canvas id="graficaLuz" class="grafica-canvas"></canvas>
   </div>
 
-  <!-- GRÁFICA 5: COMPARATIVA -->
   <div class="grafica-item">
-    <h2>📈 Comparativa Completa</h2>
+    <h2>Comparativa Completa</h2>
     <canvas id="graficaCompleta" class="grafica-canvas"></canvas>
   </div>
 </div>

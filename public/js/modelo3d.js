@@ -1,6 +1,5 @@
 const canvas = document.getElementById("canvas3D");
 
-
 const rect = canvas.getBoundingClientRect();
 
 const scene = new THREE.Scene();
@@ -14,7 +13,6 @@ renderer.setSize(rect.width, rect.height);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-// Luces mejoradas
 const light = new THREE.DirectionalLight(0xffffff, 1);
 light.position.set(2, 2, 5);
 light.castShadow = true;
@@ -23,7 +21,6 @@ scene.add(light);
 const ambient = new THREE.AmbientLight(0x404040, 0.6);
 scene.add(ambient);
 
-// Modelo 3D
 let modelo;
 const loader = new THREE.GLTFLoader();
 loader.load("/model/invernadero.glb",
@@ -39,7 +36,7 @@ loader.load("/model/invernadero.glb",
   undefined,
   (error) => {
     console.log("Usando modelo de respaldo (cubo verde)");
-    // Cubo de respaldo súper realista
+    // Si el modelo no carga, mostramos un cubo en su lugar.
     const geometry = new THREE.BoxGeometry(1, 1, 1);
     const material = new THREE.MeshLambertMaterial({
       color: 0x4CAF50,
@@ -54,7 +51,6 @@ loader.load("/model/invernadero.glb",
 
 camera.position.z = 3;
 
-//Resize automático PERFECTO
 const resizeObserver = new ResizeObserver(() => {
   const rect = canvas.getBoundingClientRect();
   camera.aspect = rect.width / rect.height;
@@ -63,7 +59,6 @@ const resizeObserver = new ResizeObserver(() => {
 });
 resizeObserver.observe(canvas);
 
-// Animación suave
 function animate() {
   requestAnimationFrame(animate);
   if (modelo) {

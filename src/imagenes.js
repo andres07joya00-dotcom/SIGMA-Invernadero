@@ -15,7 +15,7 @@ module.exports = function imagenes(app, supabase) {
         });
 
       if (error) {
-        console.error("❌ Error subiendo imagen:", error);
+        console.error("Error subiendo imagen:", error);
         return res.status(500).send("Error subiendo imagen");
       }
 
@@ -29,14 +29,14 @@ module.exports = function imagenes(app, supabase) {
         }]);
 
       if (dbError) {
-        console.error("❌ Error guardando en BD:", dbError);
+        console.error("Error guardando en BD:", dbError);
       }
 
-      console.log("📸 Imagen guardada:", fileName);
+      console.log("Imagen guardada:", fileName);
       res.send("OK");
 
     } catch (err) {
-      console.error("❌ Error servidor:", err);
+      console.error("Error servidor:", err);
       res.status(500).send("Error");
     }
   });

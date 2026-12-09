@@ -114,7 +114,6 @@ body {
   box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
 }
 
-/* Modal Timelapse */
 .modal-timelapse {
   display: none;
   position: fixed;
@@ -143,7 +142,6 @@ body {
   align-items: center;
 }
 
-/* EL CANVAS ES EL REPRODUCTOR */
 #timelapseCanvas {
   width: 100%;
   max-width: 1200px;
@@ -179,7 +177,6 @@ body {
   transform: scale(1.1);
 }
 
-/* Barra de progreso + controles */
 .controles-timelapse {
   position: absolute;
   bottom: -70px;
@@ -241,7 +238,6 @@ body {
   font-weight: 500;
 }
 
-/* Overlay de carga dentro del modal */
 .cargando-overlay {
   display: none;
   position: absolute;
@@ -283,7 +279,6 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* Galería */
 .galeria {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -360,11 +355,6 @@ body {
 
 .img-card:hover .overlay {
   opacity: 1;
-}
-
-.icono-camara {
-  font-size: 48px;
-  margin-bottom: 10px;
 }
 
 .volver {

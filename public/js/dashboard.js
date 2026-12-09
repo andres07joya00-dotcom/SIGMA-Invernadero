@@ -1,13 +1,11 @@
 let estadoColorLed = 0;
 const PIN_SEGURIDAD = "0712";
 
-//Fecha en tiempo real
 setInterval(() => {
   document.getElementById("fecha").innerText =
     new Date().toLocaleString();
 }, 1000);
 
-//Sistema visual errores
 function actualizarEstadoVisual(cardId, valor){
   const card = document.getElementById(cardId);
   const span = card.querySelector("span");
@@ -63,21 +61,18 @@ function verificarPin(){
 
   const ahora = Date.now();
 
-  // revisar si ya está desbloqueado
   const accesoGuardado = localStorage.getItem("accesoInvernadero");
 
   if(accesoGuardado){
 
     const tiempoGuardado = parseInt(accesoGuardado);
 
-    // 15 minutos = 900000 ms
     if((ahora - tiempoGuardado) < 900000){
       return true;
     }
   }
 
-  // pedir PIN
-  const pin = prompt("🔒 Ingrese el PIN de seguridad");
+  const pin = prompt("Ingrese el PIN de seguridad");
 
   if(pin === null){
     return false;
@@ -85,19 +80,17 @@ function verificarPin(){
 
   if(pin === PIN_SEGURIDAD){
 
-    // guardar tiempo de acceso
     localStorage.setItem("accesoInvernadero", ahora);
 
-    alert("✅ Acceso concedido por 15 minutos");
+    alert("Acceso concedido por 15 minutos");
 
     return true;
   }
 
-  alert("❌ PIN incorrecto");
+  alert("PIN incorrecto");
 
   return false;
 }
-//sensores
 setInterval(()=>{
   fetch("/datos")
   .then(r=>r.json())
@@ -117,7 +110,6 @@ setInterval(()=>{
   });
 },2000);
 
-// 🔘 botones
 function toggle(d){
 
   if(!verificarPin()){
@@ -129,7 +121,6 @@ function toggle(d){
     fetch("/led",{method:"POST"})
     const panel = document.getElementById("panelColores");
 
-    // Mostrar u ocultar panel
     panel.style.display =
       panel.style.display === "flex" ? "none" : "flex";
 
@@ -189,7 +180,6 @@ function setColor(r,g,b){
     btn.innerText = "Luces OFF";
   }
 
-  // opcional: cerrar panel después de elegir
   document.getElementById("panelColores").style.display = "none";
 }
 
@@ -200,7 +190,6 @@ function irGraficas() {
 function irInicio() {
   window.location.href = "/";
 }
-//estado servidor
 setInterval(()=>{
   fetch("/estado")
   .then(r=>r.json())
@@ -208,10 +197,10 @@ setInterval(()=>{
     const est = document.getElementById("estadoServidor");
 
     if(data.esp32){
-      est.innerText = "🟢 Servidor conectado";
+      est.innerText = "Servidor conectado";
       est.classList.remove("desconectado");
     }else{
-      est.innerText = "🔴 ESP32 desconectado";
+      est.innerText = "ESP32 desconectado";
       est.classList.add("desconectado");
     }
 
@@ -219,7 +208,7 @@ setInterval(()=>{
     actualizarBoton("ventilador", data.dispositivos.ventilador?"ON":"OFF");
   })
   .catch(()=>{
-    estadoServidor.innerText="🔴 Sin conexión";
+    estadoServidor.innerText="Sin conexión";
     estadoServidor.classList.add("desconectado");
   });
 },2000);

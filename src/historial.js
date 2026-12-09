@@ -1,5 +1,4 @@
 module.exports = function historial(app, supabase) {
-  // HISTORIAL GENERAL
   app.get("/historial", async (req, res) => {
     const { data, error } = await supabase
       .from("datos")
@@ -11,7 +10,6 @@ module.exports = function historial(app, supabase) {
     res.json(data);
   });
 
-  // HISTORIAL POR FECHA
   app.get("/historial/:fecha", async (req, res) => {
 
     const fecha = req.params.fecha;
@@ -27,7 +25,6 @@ module.exports = function historial(app, supabase) {
     res.json(data);
   });
 
-  // LISTA DE FECHAS
   app.get("/fechas", async (req, res) => {
 
     const { data, error } = await supabase

@@ -3,52 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>📸 Galería - Invernadero</title>
+  <title>Galería - Invernadero</title>
   <link rel="stylesheet" href="/css/camara.css">
 </head>
 <body>
 
-<button class="volver" onclick="volver()">⬅️ Dashboard</button>
+<button class="volver" onclick="volver()">Dashboard</button>
 
 <div class="header">
-  <h1 class="titulo">📸 Feed del Invernadero</h1>
+  <h1 class="titulo">Feed del Invernadero</h1>
   <div class="controles">
     <div class="filtros">
       <input type="date" id="fechaInput">
-      <button class="btn-filtrar" onclick="filtrar()">🔍 Filtrar</button>
-      <button class="btn-limpiar" onclick="verTodas()">📷 Ver todas</button>
-      <button class="btn-timelapse" id="btnTimelapse" onclick="abrirTimelapse()">▶️ Timelapse</button>
+      <button class="btn-filtrar" onclick="filtrar()">Filtrar</button>
+      <button class="btn-limpiar" onclick="verTodas()">Ver todas</button>
+      <button class="btn-timelapse" id="btnTimelapse" onclick="abrirTimelapse()">Timelapse</button>
     </div>
   </div>
 </div>
 
 <div class="galeria" id="galeria"></div>
 
-<!-- Modal Timelapse -->
 <div class="modal-timelapse" id="modalTimelapse">
   <div class="video-container">
 
-    <!-- Botón cerrar -->
     <button class="cerrar-modal" onclick="cerrarTimelapse()">✕</button>
 
-    <!-- Canvas = pantalla del timelapse -->
     <canvas id="timelapseCanvas"></canvas>
 
-    <!-- Overlay de carga -->
     <div class="cargando-overlay" id="cargandoOverlay">
       <div class="spinner"></div>
-      <div class="cargando-texto">⚡ Cargando imágenes...</div>
+      <div class="cargando-texto">Cargando imágenes...</div>
       <div class="cargando-progreso" id="cargandoProgreso">0 / 0</div>
     </div>
 
-    <!-- Controles debajo del canvas -->
     <div class="controles-timelapse">
       <div class="barra-progreso">
         <div class="progreso-fill" id="progresoFill"></div>
       </div>
       <div class="botones-control">
-        <button class="btn-control" id="btnPausaPlay" onclick="togglePausa()">⏸ Pausar</button>
-        <button class="btn-control verde" onclick="reiniciarTimelapse()">🔄 Reiniciar</button>
+        <button class="btn-control" id="btnPausaPlay" onclick="togglePausa()">Pausar</button>
+        <button class="btn-control verde" onclick="reiniciarTimelapse()">Reiniciar</button>
         <span class="contador-frames" id="contadorFrames">0 / 0</span>
       </div>
     </div>

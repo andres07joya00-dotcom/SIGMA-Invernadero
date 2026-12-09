@@ -2,7 +2,6 @@ let modoFiltro    = false;
 let intervalo     = null;
 let imagenesActuales = [];
 
-
 function volver() {
   window.location.href = "/dashboard.html";
 }
@@ -16,7 +15,7 @@ async function cargarImagenes() {
     renderizar(data);
     return data;
   } catch {
-    mostrarMensaje("🔌 Conectando con cámara...");
+    mostrarMensaje("Conectando con cámara...");
     return [];
   }
 }
@@ -31,9 +30,9 @@ function mostrarMensaje(msg) {
 async function verTodas() {
   modoFiltro = false;
   document.getElementById("fechaInput").value = "";
-  mostrarMensaje("📱 Cargando imágenes...");
+  mostrarMensaje("Cargando imágenes...");
   const data = await cargarImagenes();
-  if (data.length === 0) mostrarMensaje("📷 No hay imágenes");
+  if (data.length === 0) mostrarMensaje("No hay imágenes");
   iniciarAutoRefresh();
 }
 
@@ -42,7 +41,7 @@ async function filtrar() {
   if (!fecha) { verTodas(); return; }
   modoFiltro = true;
   clearInterval(intervalo);
-  mostrarMensaje("🔍 Filtrando...");
+  mostrarMensaje("Filtrando...");
   try {
     const res = await fetch(`/imagenes/${fecha}`);
     if (!res.ok) throw new Error();
@@ -50,7 +49,7 @@ async function filtrar() {
     imagenesActuales = data;
     renderizar(data);
   } catch {
-    mostrarMensaje("❌ No hay imágenes para esa fecha");
+    mostrarMensaje("No hay imágenes para esa fecha");
   }
 }
 
@@ -59,7 +58,7 @@ function renderizar(lista) {
   if (lista.length === 0) {
     galeria.innerHTML = `
       <div style="grid-column:1/-1;text-align:center;padding:80px;color:#666;">
-        📷 No hay imágenes
+        No hay imágenes
       </div>`;
     return;
   }
@@ -70,7 +69,7 @@ function renderizar(lista) {
     const fecha = new Date(img.created_at);
     div.innerHTML = `
       <img src="${img.url}" loading="lazy">
-      <div class="overlay"><div class="icono-camara">📷</div></div>
+      <div class="overlay"><span>Ver foto</span></div>
       <div class="info">
         <div class="fecha">${fecha.toLocaleDateString('es-ES')}</div>
         <div class="hora">${fecha.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</div>

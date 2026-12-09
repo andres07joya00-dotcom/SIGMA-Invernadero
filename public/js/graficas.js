@@ -1,12 +1,9 @@
-// ← VOLVER
 function volver() {
   window.location.href = "/dashboard.html";
 }
 
-// Objetos Chart
 let charts = {};
 
-// Configuración común
 const configBase = {
   responsive: true,
   maintainAspectRatio: false,
@@ -43,19 +40,16 @@ const colores = {
   luz: '#FFEB3B'
 };
 
-//LIMPIAR ERRORES
 function limpiarErrores() {
   document.querySelectorAll('.overlay-error').forEach(el => el.remove());
 }
 
-//LOADING SUAVE
 function mostrarLoading() {
   document.querySelectorAll('canvas').forEach(canvas => {
     canvas.style.opacity = 0.3;
   });
 }
 
-//ERROR SIN ROMPER DOM
 function mostrarError(mensaje) {
   document.querySelectorAll('.grafica-item').forEach(item => {
 
@@ -81,14 +75,13 @@ function mostrarError(mensaje) {
         font-weight:bold;
         color:#555;
       ">
-        😔 No hay datos<br>
+        No hay datos<br>
         <small>${mensaje}</small>
       </div>
     `;
   });
 }
 
-//DESTRUIR CHARTS
 function destruirCharts() {
   Object.values(charts).forEach(chart => {
     if (chart && typeof chart.destroy === 'function') {
@@ -98,7 +91,6 @@ function destruirCharts() {
   charts = {};
 }
 
-//CREAR GRÁFICA SEGURA
 function actualizarGrafica(idCanvas, labels, data, titulo, color) {
   const canvas = document.getElementById(idCanvas);
   if (!canvas) return;
@@ -135,7 +127,6 @@ function actualizarGrafica(idCanvas, labels, data, titulo, color) {
   });
 }
 
-//CARGAR DATOS
 async function cargarDatos(fecha) {
   try {
     limpiarErrores();
@@ -157,7 +148,6 @@ async function cargarDatos(fecha) {
       })
     );
 
-    // Restaurar opacidad
     document.querySelectorAll('canvas').forEach(c => c.style.opacity = 1);
 
     destruirCharts();
@@ -167,7 +157,6 @@ async function cargarDatos(fecha) {
     actualizarGrafica('graficaAire', horas, data.map(d => d.aire || 0), 'Humedad Aire %', colores.aire);
     actualizarGrafica('graficaLuz', horas, data.map(d => d.luz || 0), 'Nivel Luz %', colores.luz);
 
-    //GRÁFICA COMPLETA
     const canvasCompleta = document.getElementById('graficaCompleta');
     if (canvasCompleta) {
       charts.graficaCompleta = new Chart(canvasCompleta, {
@@ -191,7 +180,6 @@ async function cargarDatos(fecha) {
   }
 }
 
-//EVENTO FECHA
 document.getElementById("fecha").addEventListener("change", async (e) => {
   const fecha = e.target.value;
   if (!fecha) return;
@@ -200,7 +188,6 @@ document.getElementById("fecha").addEventListener("change", async (e) => {
   await cargarDatos(fecha);
 });
 
-//CARGA INICIAL
 document.addEventListener('DOMContentLoaded', () => {
   const hoy = new Date().toISOString().split('T')[0];
   document.getElementById('fecha').value = hoy;

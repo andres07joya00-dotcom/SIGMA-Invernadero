@@ -1,25 +1,20 @@
 module.exports = function invernadero(app, client, supabase) {
-  // CONTROL
   let ultimaLectura = 0;
 
-  // VARIABLES
   let humedadSuelo = "--";
   let humedadAire = "--";
   let temperatura = "--";
   let luz = "--";
   let luzExterior = "--";
 
-  // TIMESTAMPS
   let tSuelo = 0;
   let tAire = 0;
   let tTemp = 0;
   let tLuz = 0;
   let tLuzExterior = 0;
 
-  // BUFFER PROMEDIO
   let buffer = [];
 
-  // ACTUADORES
   let estados = {
     bomba: false,
     ventilador: false,
@@ -36,7 +31,6 @@ module.exports = function invernadero(app, client, supabase) {
   let tVentilador = 0;
   let tLed = 0;
 
-  // MQTT CONNECT
   client.on("connect", () => {
     console.log("Conectado a MQTT");
 
@@ -48,10 +42,9 @@ module.exports = function invernadero(app, client, supabase) {
 
     client.subscribe("esp32/bomba_estado");
     client.subscribe("esp32/ventilador_estado");
-    client.subscribe("esp32/led_estado"); //
+    client.subscribe("esp32/led_estado");
   });
 
-  // MQTT RECEIVE
   client.on("message", (topic, message) => {
     const data = message.toString();
     const now = Date.now();
@@ -81,7 +74,7 @@ module.exports = function invernadero(app, client, supabase) {
       luzExterior = data;
       tLuzExterior = now;
     }
-    // BUFFER
+    // Cada mensaje aporta al promedio las últimas lecturas disponibles.
     if (
       humedadSuelo !== "--" &&
       humedadAire !== "--" &&
@@ -112,7 +105,6 @@ module.exports = function invernadero(app, client, supabase) {
     }
   });
 
-  // GUARDAR PROMEDIO EN SUPABASE
   setInterval(async () => {
 
     if (buffer.length === 0) return;
@@ -140,16 +132,15 @@ module.exports = function invernadero(app, client, supabase) {
       .insert([promedio]);
 
     if (error) {
-      console.error("❌ Error guardando:", error);
+      console.error("Error guardando:", error);
     } else {
-      console.log("📦 Guardado en Supabase:", promedio);
+      console.log("Guardado en Supabase:", promedio);
     }
 
     buffer = [];
 
   }, 60000);
 
-  // TIMEOUT
   function verificarTimeouts() {
     const now = Date.now();
 
@@ -164,7 +155,6 @@ module.exports = function invernadero(app, client, supabase) {
     if (now - tLed > 10000) estadoReal.led = "--";
   }
 
-  // DATOS FRONTEND
   app.get("/datos", (req, res) => {
     verificarTimeouts();
 
@@ -178,13 +168,11 @@ module.exports = function invernadero(app, client, supabase) {
     });
   });
 
-  // TOGGLE
   function toggle(dispositivo) {
     estados[dispositivo] = !estados[dispositivo];
     return estados[dispositivo] ? "ON" : "OFF";
   }
 
-  // ACTUADORES
   app.post("/bomba", (req, res) => {
     const estado = toggle("bomba");
     client.publish("esp32/bomba", estado);
@@ -207,7 +195,6 @@ module.exports = function invernadero(app, client, supabase) {
     res.json({ ok: true });
   });
 
-  // ESTADO GENERAL
   app.get("/estado", (req, res) => {
     let ahora = Date.now();
     let conectadoESP32 = (ahora - ultimaLectura) < 10000;

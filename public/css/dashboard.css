@@ -46,7 +46,6 @@ body {
   border-radius: 10px;
 }
 
-/*Fecha */
 .fecha {
   margin: 10px;
   font-size: 14px;
@@ -54,7 +53,6 @@ body {
   font-weight: 500;
 }
 
-/*Sensores */
 .contenedor {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -85,7 +83,6 @@ body {
   font-size: 24px;
 }
 
-/* 🔴 ERROR VISUAL */
 .card.desconectado {
   background: linear-gradient(145deg, #ffebee, #ffcdd2);
   border: 2px solid #f44336;
