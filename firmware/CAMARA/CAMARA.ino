@@ -2,8 +2,8 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
 
-const char* ssid = "NokiaG21";
-const char* password = "joyita24";
+const char* ssid = "TU_RED";
+const char* password = "TU_CLAVE";
 
 const char* serverUrl = "https://esp32-server-5zjg.onrender.com/upload";
 

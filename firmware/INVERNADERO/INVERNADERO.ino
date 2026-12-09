@@ -25,8 +25,8 @@ int contadorLuz = 0;
 DHT dht(DHTPIN, DHTTYPE);
 Adafruit_NeoPixel tira(NUM_LEDS, PIN_LED, NEO_GRB + NEO_KHZ800);
 
-const char* ssid = "NokiaG21";
-const char* password = "joyita24";
+const char* ssid = "TU_RED";
+const char* password = "TU_CLAVE";
 const char* mqtt_server = "broker.hivemq.com";
 
 WiFiClient espClient;

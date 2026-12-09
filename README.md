@@ -15,6 +15,8 @@ npm ci
 npm start
 ```
 
+En PowerShell puedes usar `npm.cmd ci` y `npm.cmd start`. En cada sketch, reemplaza `TU_RED` y `TU_CLAVE` por los datos de tu Wi-Fi antes de cargarlo.
+
 Abre [la portada local](http://localhost:3000). Desde el panel puedes consultar los sensores, enviar órdenes a los actuadores, consultar gráficas por fecha y reproducir las fotos como una secuencia. El modelo 3D, las gráficas y los servicios remotos requieren acceso a Internet. La [guía de puesta en marcha](docs/puesta-en-marcha.md) explica cómo conectar las placas y elegir el proyecto de Supabase.
 
 ## Cómo organizamos el repositorio
