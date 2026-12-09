@@ -2,7 +2,7 @@
 
 Construimos el **Sistema Integrado de Gestión y Monitoreo Agroambiental** para observar qué pasa dentro del invernadero y manejar el riego, la ventilación y la luz desde un navegador. Con la FireBeetle medimos el suelo, el aire y la iluminación. Con la ESP32-CAM tomamos una foto por minuto para poder comparar el cultivo a lo largo del día.
 
-![Equipo del proyecto SIGMA](public/img/Equipo.jpeg)
+
 
 ## Poner en marcha el panel
 
