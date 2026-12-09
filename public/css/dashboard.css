@@ -1,0 +1,218 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(to right, #d9e8a1, #a8d5ba);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.titulo {
+  font-size: 40px;
+  margin: 20px;
+  font-weight: bold;
+  color: #2c5530;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.imagen {
+  width: 220px;
+  height: 130px;
+  border: 2px solid #4CAF50;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(45deg, #e8f5e8, #d4edda);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease;
+}
+
+.imagen:hover {
+  transform: scale(1.02);
+}
+
+#canvas3D {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
+
+/*Fecha */
+.fecha {
+  margin: 10px;
+  font-size: 14px;
+  color: #555;
+  font-weight: 500;
+}
+
+/*Sensores */
+.contenedor {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 10px;
+  max-width: 500px;
+  width: 100%;
+}
+
+.card {
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  padding: 20px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-weight: bold;
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+.card span {
+  display: inline;
+  color: #2c5530;
+  font-size: 24px;
+}
+
+/* 🔴 ERROR VISUAL */
+.card.desconectado {
+  background: linear-gradient(145deg, #ffebee, #ffcdd2);
+  border: 2px solid #f44336;
+  animation: pulsoRojo 2s infinite, shake 0.5s infinite;
+
+}
+
+.card.desconectado span {
+  color: red;
+}
+
+@keyframes pulsoRojo {
+  0%,100% { box-shadow: 0 0 15px rgba(244,67,54,0.3); }
+  50% { box-shadow: 0 0 25px rgba(244,67,54,0.6); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-2px); }
+  40% { transform: translateX(2px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+.estado {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 12px 20px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.8);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  top: -5px;
+  transform: translateX(59%);
+
+}
+
+.estado.desconectado {
+  background: #ffcdd2;
+  animation: pulsoRojo 2s infinite;
+}
+
+.botones {
+  position: fixed;
+  bottom: 15px;
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+}
+
+button {
+  padding: 15px 25px;
+  border-radius: 25px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+  background: linear-gradient(145deg, #8a8f70, #6b7a4f);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+button.activo {
+  background: linear-gradient(145deg, #4caf50, #45a049);
+  box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+}
+
+.panel-colores {
+  position: fixed;
+  bottom: 90px;
+  display: none;
+  background: rgba(255,255,255,0.95);
+  padding: 10px;
+  border-radius: 15px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  gap: 10px;
+  z-index: 1000;
+}
+
+.panel-colores button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.estadoLuzExterior{
+  background: rgba(255,255,255,0.9);
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: bold;
+  font-size: 15px;
+  color: #2c5530;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+
+.estadoLuzExterior.desconectado{
+  background: #ffcdd2;
+  color: red;
+  border: 2px solid #f44336;
+  animation: pulsoRojo 2s infinite, shake 0.5s infinite;
+}
+
+.estadoLuzExterior.noche{
+  background: linear-gradient(145deg, #1e3c72, #2a5298);
+  color: white;
+}
+
+.estadoLuzExterior.medio{
+  background: linear-gradient(145deg, #ffcc80, #ffb74d);
+  color: #5d4037;
+}
+
+.estadoLuzExterior.dia{
+  background: linear-gradient(145deg, #fff176, #fdd835);
+  color: #5d4037;
+}

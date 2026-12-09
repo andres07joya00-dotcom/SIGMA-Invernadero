@@ -4,300 +4,7 @@
 <meta charset="UTF-8">
 <title>SISTEMA INTEGRADO DE GESTION Y MONITOREO AGROAMBIENTAL</title>
 
-<style>
-body{
-  margin:0;
-  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background:
-  linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
-  url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?q=80&w=1200');
-  background-size:cover;
-  background-position:center;
-  background-attachment:fixed;
-  min-height:100vh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  color:white;
-  padding:20px;
-  overflow-x:hidden;
-}
-
-.container-main{
-  background:rgba(255,255,255,0.15);
-  backdrop-filter:blur(15px);
-  border:1px solid rgba(255,255,255,0.2);
-  border-radius:30px;
-  width:95%;
-  max-width:900px;
-  max-height:90vh;
-  overflow-y:auto;
-  text-align:center;
-  box-shadow:0 20px 60px rgba(0,0,0,0.5);
-  position:relative;
-  padding:60px 50px 50px;
-}
-
-.logo-uni{
-  position:absolute;
-  top:20px;
-  left:20px;
-  width:90px;
-  height:90px;
-  border-radius:20px;
-  object-fit:contain;
-  background:rgba(255,255,255,0.2);
-  padding:15px;
-  backdrop-filter:blur(10px);
-  box-shadow:0 8px 25px rgba(0,0,0,0.3);
-}
-
-.foto-equipo{
-  width:280px;
-  height:200px;
-  border-radius:20px;
-  object-fit:cover;
-  border:6px solid rgba(255,255,255,0.5);
-  box-shadow:0 25px 60px rgba(0,0,0,0.7);
-  margin:30px auto;
-  display:block;
-}
-
-.titulo-proyecto{
-  font-size:32px;
-  margin:30px 0 15px 0;
-  background:linear-gradient(45deg, #c5e1a5, #a5d6a7, #81c784);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  text-shadow:0 0 30px rgba(197,225,165,0.5);
-  font-weight:700;
-  letter-spacing:-1px;
-  line-height:1.2;
-}
-
-h1{
-  font-size:65px;
-  margin:0 0 20px 0;
-  background:linear-gradient(45deg, #4CAF50, #66BB6A, #81C784);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
-  background-clip:text;
-  text-shadow:0 0 40px rgba(76,175,80,0.6);
-  font-weight:900;
-  letter-spacing:-3px;
-}
-
-.sub{
-  font-size:26px;
-  margin-bottom:50px;
-  color:#e8f5e8;
-  font-weight:300;
-  text-shadow:0 2px 10px rgba(0,0,0,0.5);
-}
-
-.section{
-  margin:40px 0;
-  text-align:left;
-  background:rgba(255,255,255,0.08);
-  padding:30px;
-  border-radius:25px;
-  border-left:5px solid #4CAF50;
-  backdrop-filter:blur(12px);
-  box-shadow:0 10px 30px rgba(0,0,0,0.2);
-}
-
-.section h2{
-  color:#c5e1a5;
-  margin:0 0 25px 0;
-  font-size:30px;
-  display:flex;
-  align-items:center;
-  gap:20px;
-  font-weight:600;
-}
-
-.section p{
-  line-height:1.9;
-  font-size:18px;
-  color:#f1f8e9;
-  margin:0;
-}
-
-.materials-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
-  gap:25px;
-  margin-top:25px;
-}
-
-.materials-list{
-  background:rgba(255,255,255,0.1);
-  padding:25px;
-  border-radius:20px;
-  text-align:left;
-  border:1px solid rgba(255,255,255,0.1);
-  transition:0.3s;
-}
-
-.materials-list:hover{
-  transform:translateY(-5px);
-  background:rgba(255,255,255,0.15);
-}
-
-.materials-list h3{
-  color:#a5d6a7;
-  margin:0 0 20px 0;
-  font-size:22px;
-}
-
-.materials-list ul{
-  list-style:none;
-  padding:0;
-  margin:0;
-}
-
-.materials-list li{
-  padding:12px 0;
-  color:#e8f5e8;
-  position:relative;
-  padding-left:35px;
-  font-size:16px;
-  border-bottom:1px solid rgba(255,255,255,0.1);
-}
-
-.materials-list li:last-child{
-  border-bottom:none;
-}
-
-.materials-list li::before{
-  content:"🌿";
-  position:absolute;
-  left:0;
-  font-size:20px;
-}
-
-.funcionamiento-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
-  gap:20px;
-  margin:25px 0;
-}
-
-.funcionamiento-card{
-  background:linear-gradient(135deg, rgba(76,175,80,0.25), rgba(129,199,132,0.25));
-  border:2px solid rgba(76,175,80,0.4);
-  padding:25px;
-  border-radius:20px;
-  text-align:center;
-  transition:0.3s;
-}
-
-.funcionamiento-card:hover{
-  transform:scale(1.02);
-  box-shadow:0 15px 40px rgba(76,175,80,0.3);
-}
-
-.funcionamiento-card h3{
-  color:#4CAF50;
-  margin:0 0 15px 0;
-  font-size:24px;
-}
-
-.funcionamiento-card p{
-  font-size:18px;
-  margin:10px 0;
-  font-weight:600;
-  color:#2e7d32;
-}
-
-.equipo-complete{
-  background:linear-gradient(135deg, rgba(76,175,80,0.35), rgba(165,214,167,0.35));
-  border:3px solid rgba(76,175,80,0.6);
-  padding:35px;
-  border-radius:25px;
-  margin:30px 0;
-}
-
-.equipo-complete h3{
-  color:#2e7d32;
-  margin:0 0 25px 0;
-  font-size:26px;
-  text-align:center;
-}
-
-.nombre-equipo{
-  font-size:20px;
-  font-weight:700;
-  color:#1b5e20;
-  margin:12px 0;
-  padding:12px 20px;
-  background:rgba(255,255,255,0.2);
-  border-radius:15px;
-  display:inline-block;
-  backdrop-filter:blur(10px);
-}
-
-button{
-  margin-top:50px;
-  padding:22px 55px;
-  border:none;
-  border-radius:30px;
-  font-size:22px;
-  font-weight:800;
-  background:linear-gradient(45deg, #4CAF50, #45a049, #2e7d32);
-  color:white;
-  cursor:pointer;
-  transition:all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  box-shadow:0 15px 40px rgba(76,175,80,0.5);
-  text-transform:uppercase;
-  letter-spacing:2px;
-  position:relative;
-  overflow:hidden;
-}
-
-button::before{
-  content:'';
-  position:absolute;
-  top:0;
-  left:-100%;
-  width:100%;
-  height:100%;
-  background:linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-  transition:0.5s;
-}
-
-button:hover::before{
-  left:100%;
-}
-
-button:hover{
-  transform:translateY(-5px) scale(1.05);
-  box-shadow:0 25px 60px rgba(76,175,80,0.7);
-}
-
-@media (max-width:768px){
-  .container-main{
-    width:98%;
-    padding:50px 25px 40px;
-    margin:10px;
-  }
-  
-  h1{
-    font-size:50px;
-  }
-  
-  .titulo-proyecto{
-    font-size:28px;
-  }
-  
-  .foto-equipo{
-    width:240px;
-    height:170px;
-  }
-}
-</style>
+<link rel="stylesheet" href="/css/index.css">
 </head>
 <body>
 
@@ -306,7 +13,7 @@ button:hover{
   <img src="/img/logo.png" alt="Logo Universidad" class="logo-uni">
 
   <h1>S.I.G.M.A</h1>
-  
+
   <div class="titulo-proyecto">
     SISTEMA INTEGRADO DE GESTION Y MONITOREO AGROAMBIENTAL
   </div>
@@ -318,9 +25,9 @@ button:hover{
   <div class="section">
     <h2>🎯 Objetivo</h2>
     <p>
-      Diseñar y construir un invernadero automatizado que permita controlar 
-      variables ambientales como la <strong>temperatura</strong>, la <strong>humedad</strong> 
-      y la <strong>iluminación</strong>, con el fin de optimizar el crecimiento de las 
+      Diseñar y construir un invernadero automatizado que permita controlar
+      variables ambientales como la <strong>temperatura</strong>, la <strong>humedad</strong>
+      y la <strong>iluminación</strong>, con el fin de optimizar el crecimiento de las
       plantas y mejorar la producción en un entorno educativo y sostenible.
     </p>
   </div>
@@ -328,17 +35,17 @@ button:hover{
   <div class="section">
     <h2>🔧 Metodología</h2>
     <p>
-      Se diseñó el sistema definiendo las variables a controlar y el esquema del 
-      invernadero. Se construyó la estructura física y se instaló el sistema 
-      electrónico con <strong>sensores y actuadores</strong> conectados a un 
-      <strong>microcontrolador ESP32 DFRobot</strong>. Se programó la automatización 
+      Se diseñó el sistema definiendo las variables a controlar y el esquema del
+      invernadero. Se construyó la estructura física y se instaló el sistema
+      electrónico con <strong>sensores y actuadores</strong> conectados a un
+      <strong>microcontrolador ESP32 DFRobot</strong>. Se programó la automatización
       completa y se realizaron pruebas exhaustivas para optimizar el funcionamiento.
     </p>
   </div>
 
   <div class="section">
     <h2>📋 Materiales</h2>
-    
+
     <div class="materials-grid">
       <div class="materials-list">
         <h3>🏗️ Estructura Física</h3>
@@ -349,7 +56,7 @@ button:hover{
           <li>Cable de acero galvanizado</li>
         </ul>
       </div>
-      
+
       <div class="materials-list">
         <h3>⚡ Sistema Electrónico</h3>
         <ul>
@@ -360,7 +67,7 @@ button:hover{
           <li>Cables y protoboard</li>
         </ul>
       </div>
-      
+
       <div class="materials-list">
         <h3>🎮 Actuadores</h3>
         <ul>
@@ -377,7 +84,7 @@ button:hover{
     <p>
       <strong>Sistema inteligente IoT</strong> que monitorea constantemente y actúa automáticamente:
     </p>
-    
+
     <div class="funcionamiento-grid">
       <div class="funcionamiento-card">
         <h3>🌡️ Temperatura Alta</h3>
@@ -392,7 +99,7 @@ button:hover{
         <p>→ <strong>LEDs GROW ON</strong></p>
       </div>
     </div>
-    
+
     <p style="margin-top:30px; font-style:italic; color:#dcedc8; font-size:18px;">
       ✨ <strong>Control total vía app IoT</strong> + Mantenimiento autónomo 24/7
     </p>
@@ -404,8 +111,8 @@ button:hover{
       <div class="nombre-equipo">Miguel Angel Bohorquez Hernandez</div>
       <div class="nombre-equipo">Andres Felipe Joya Ruiz</div>
       <div class="nombre-equipo">Santiago Alejandro Maldonado Barrera</div>
-      
-      
+
+
       <img src="/img/Equipo.jpeg" alt="Equipo SMCA" class="foto-equipo">
     </div>
   </div>
@@ -415,11 +122,7 @@ button:hover{
   </button>
 </div>
 
-<script>
-function entrar(){
-  window.location.href = "/dashboard.html";
-}
-</script>
+<script src="/js/index.js"></script>
 
 </body>
 </html>
